@@ -6,13 +6,90 @@
 
 ---
 
-## 运行环境
+## 系统依赖
 
-| 项目 | 要求 |
+### 必需依赖
+
+| 依赖 | 版本 | 用途 |
+|------|------|------|
+| **Go** | 1.22+ | 编译运行 |
+| **Bash** | 4.0+ | 启动脚本执行 |
+
+### 可选依赖
+
+| 依赖 | 用途 |
 |------|------|
-| 操作系统 | Linux / macOS |
-| Go 版本 | 1.22+ |
-| 端口范围 | 50000-50100（防火墙需放行） |
+| **OpenSSL** | 生成 TLS 证书（`make cert`） |
+| **certbot / acme.sh** | Let's Encrypt 正式证书 |
+
+### 安装依赖
+
+#### Ubuntu / Debian
+
+```bash
+# Go 1.22+ (官方安装)
+curl -OL https://go.dev/dl/go1.22.5.linux-amd64.tar.gz
+sudo tar -C /usr/local -xzf go1.22.5.linux-amd64.tar.gz
+export PATH=$PATH:/usr/local/go/bin
+
+# 或使用 snap
+sudo snap install go --classic
+
+# OpenSSL（通常已安装）
+sudo apt install openssl
+```
+
+#### CentOS / RHEL / Alibaba Cloud Linux
+
+```bash
+# Go（手动安装）
+curl -OL https://go.dev/dl/go1.22.5.linux-amd64.tar.gz
+sudo tar -C /usr/local -xzf go1.22.5.linux-amd64.tar.gz
+export PATH=$PATH:/usr/local/go/bin
+
+# 或 yum（版本可能较旧）
+sudo yum install go
+
+# OpenSSL
+sudo yum install openssl
+```
+
+#### macOS
+
+```bash
+# Homebrew
+brew install go
+brew install openssl
+```
+
+### 验证安装
+
+```bash
+# 检查 Go
+go version
+# 输出: go version go1.22.x linux/amd64
+
+# 检查 OpenSSL
+openssl version
+# 输出: OpenSSL 1.1.1k ...
+
+# 检查 Bash
+bash --version
+# 输出: GNU bash, version 4.x.x
+```
+
+### 无外部 Go 模块依赖
+
+本项目使用 **Go 标准库**，无第三方模块依赖：
+
+```
+标准库模块：
+archive/zip, crypto/rand, crypto/tls, encoding/json,
+flag, fmt, io, log, net, net/http, os, path/filepath,
+sort, strconv, strings, sync, syscall, time
+```
+
+编译时无需 `go mod download`，直接构建即可。
 
 ---
 
