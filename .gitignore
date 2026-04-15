@@ -1,0 +1,13 @@
+# Binaries
+fileserver
+*.exe
+
+# TLS certificates (generate your own)
+server.crt
+server.key
+
+# Logs
+*.log
+
+# Environment
+.env
